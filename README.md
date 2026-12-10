@@ -1,29 +1,33 @@
-# Haywood Hoppers
+# Cedarburg Hopper
 
-A digital coffee passport for Haywood Road — West Asheville's main street.
+A mobile-first walking passport for Washington Avenue in historic
+downtown Cedarburg, Wisconsin.
 
-Ten coffee shops. One road. Walk it.
+Ten stops. One street. Walk it south to north.
 
 ## What this is
 
-A warmly narrated neighborhood guide and passport game built on the
-Camino de Santiago pilgrim passport model. Collect stamps at each of
-the 10 core coffee stops on Haywood Road. Earn your True Local badge.
+A warmly narrated main-street guide and passport game built on the
+Camino de Santiago pilgrim passport model. Walk Washington Avenue from
+C. Wiesler's Tavern to Cedar Creek Winery, stamp each stop on your
+phone, and cross the covered bridge into the Mill End. No account,
+no login. Stamps stay on your device.
 
-Built with love by a seven-year West Asheville resident.
+Live: https://cedarburg-hopper.vercel.app
 
 ## Stack
 
-- Next.js 16 (Turbopack)
+- Next.js 16 (App Router, Turbopack)
 - TypeScript
 - Tailwind CSS 4
 - Static JSON data layer
 - localStorage for stamp state
+- Vercel (auto-deploys from main)
 
 ## Run locally
 
-git clone https://github.com/[yourusername]/wavl-guide.git
-cd wavl-guide
+git clone https://github.com/juanitok94/cedarburg-hopper.git
+cd cedarburg-hopper
 npm install
 npm run dev
 
@@ -32,7 +36,7 @@ Open http://localhost:3000
 ## Data
 
 All business data lives in /src/data/
-- shops.json — 49 stops, 9 layers, full data model
+- shops.json — 10 stops (Washington Avenue, south to north), full data model
 - layers.json — layer definitions
 - badges.json — badge tiers
 - trivia.json — per-stop trivia
@@ -43,8 +47,8 @@ Community corrections welcome via PR to the JSON files.
 
 - Steve Krug: Don't Make Me Think
 - Camino de Santiago: personal, directional, earned
-- Hygge: warmth without friction
+- Warmth without friction
 
 ## Hashtags
 
-#HaywoodHoppers #WestAVLCoffee #AVLLocal
+#CedarburgHopper #CedarburgWI #WisconsinLocal
