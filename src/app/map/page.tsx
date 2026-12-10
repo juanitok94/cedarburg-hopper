@@ -39,7 +39,7 @@ const bonusStops = shops.filter(s => s.passportType === 'bonus')
 export default function MapPage() {
   const [stamps, setStamps] = useState<StampRecord>({})
   const [mounted, setMounted] = useState(false)
-  const [activeLayers, setActiveLayers] = useState<Set<string>>(new Set(['coffee']))
+  const [activeLayers, setActiveLayers] = useState<Set<string>>(new Set())
   const [selectedStop, setSelectedStop] = useState<string | null>(null)
   const [flipped, setFlipped] = useState(false)
 
@@ -58,8 +58,6 @@ export default function MapPage() {
     setActiveLayers(prev => {
       const next = new Set(prev)
       if (next.has(layerId)) {
-        // Don't allow deselecting coffee (passport layer)
-        if (layerId === 'coffee') return next
         next.delete(layerId)
       } else {
         next.add(layerId)
@@ -75,6 +73,13 @@ export default function MapPage() {
       return s.layers.some((l: string) => activeLayers.has(l))
     })
   }, [activeLayers])
+
+  // A stop is highlighted when no filter is on, or when it is in any active layer.
+  // Every passport stop is always drawn; filters dim the ones that don't match.
+  const matchesFilter = (shop: any) =>
+    activeLayers.size === 0 ||
+    (shop.layers as string[]).some(l => activeLayers.has(l))
+  const matchCount = coreStops.filter(matchesFilter).length
 
   const selectedShop = selectedStop ? shops.find(s => s.id === selectedStop) : null
 
@@ -102,8 +107,20 @@ export default function MapPage() {
 
       {/* LAYER FILTERS */}
       <div className="max-w-2xl mx-auto px-4 pt-5">
-        <p className="text-center font-mono text-[10px] tracking-widest text-navy-mid opacity-50 uppercase mb-3">
-          Tap to filter · Coffee always on
+        <p className="text-center font-mono text-[10px] tracking-widest text-navy-mid uppercase mb-3">
+          {activeLayers.size === 0 ? (
+            'Tap a category to highlight stops'
+          ) : (
+            <>
+              {matchCount} of {coreStops.length} stops ·{' '}
+              <button
+                onClick={() => setActiveLayers(new Set())}
+                className="underline underline-offset-2 uppercase tracking-widest"
+              >
+                Show all
+              </button>
+            </>
+          )}
         </p>
         <div className="flex flex-wrap gap-2 justify-center">
           {layers.map(layer => {
@@ -112,16 +129,15 @@ export default function MapPage() {
               <button
                 key={layer.id}
                 onClick={() => toggleLayer(layer.id)}
+                aria-pressed={active}
                 className={`
                   flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono
                   transition-all border
                   ${active
-                    ? 'text-white border-transparent'
-                    : 'bg-transparent border-navy-mid/20 text-navy-mid opacity-50 hover:opacity-80'
+                    ? 'bg-navy text-cream border-navy'
+                    : 'bg-transparent border-navy-mid/25 text-navy-mid hover:bg-navy-mid/5'
                   }
-                  ${layer.id === 'coffee' ? 'ring-1 ring-gold/30' : ''}
                 `}
-                style={active ? { backgroundColor: layer.color } : {}}
               >
                 <span>{layer.icon}</span>
                 <span>{layer.label}</span>
@@ -284,7 +300,8 @@ export default function MapPage() {
                 <button
                   key={shop.id}
                   onClick={() => setSelectedStop(selectedStop === shop.id ? null : shop.id)}
-                  className="absolute flex flex-col items-center transition-all duration-200 hover:z-20 group"
+                  className={`absolute flex flex-col items-center transition-all duration-300 hover:z-20 group
+                    ${matchesFilter(shop) ? 'opacity-100' : 'opacity-15'}`}
                   style={{
                     left: `${x}%`,
                     top: `calc(50% + ${yOffset}px)`,
@@ -500,8 +517,9 @@ export default function MapPage() {
                 )}
                 <Link
                   href={`/stop/${shop.id}`}
-                  className="flex items-center gap-2.5 p-2.5 bg-white/40 border border-navy-mid/10
-                             rounded-sm hover:bg-white/70 transition-all group"
+                  className={`flex items-center gap-2.5 p-2.5 bg-white/40 border border-navy-mid/10
+                             rounded-sm hover:bg-white/70 transition-all group
+                             ${matchesFilter(shop) ? '' : 'opacity-30'}`}
                 >
                   <span
                     className="w-6 h-6 rounded-full flex items-center justify-center
