@@ -1,6 +1,6 @@
 # Cedarburg Hopper — Claude Code Project Brief
 > John Kean · Peachy Kean DevOps LLC · Asheville, NC
-> Last updated: May 15, 2026
+> Last updated: December 10, 2026
 
 ## What This Is
 Cedarburg Hopper is a mobile-first digital walking passport
@@ -23,7 +23,7 @@ localStorage only.
 - Vercel for deployment (auto-deploy on git push)
 
 ## Design Principles — Non-Negotiable
-1. Hygge — warmth, slowness, belonging
+1. Warmth — slowness, belonging, a seat at the table
 2. Camino — journey, earned progress, south to north
 3. Krug — don't make me think, clarity first
 4. Mobile-first — primary user is holding a phone
@@ -31,13 +31,19 @@ localStorage only.
 5. Human first — if it feels like a generic app,
    it's wrong. It should feel like Cedarburg.
 
-## Color System — Do Not Change
-- Parchment background: #FAF6F0  (--color-parchment)
-- Espresso dark:        #2A1810  (--color-espresso)
-- Gold accent:          #B8893A  (--color-gold)
-- Rust primary:         #8B3A2E  (--color-rust)
-- Ink body text:        #1F1A14  (--color-ink)
-- Sage secondary:       #7A8B6E  (--color-sage)
+## Color System — Naples Palette (Do Not Change)
+Tokens live in src/app/globals.css (`@theme`), so Tailwind
+classes like `bg-navy`, `text-navy-mid`, `border-gold` work.
+- Cream background: #f5f0e8  (--color-cream)
+- Navy dark:        #0d1f3c  (--color-navy)
+- Navy mid:         #1a3560  (--color-navy-mid)
+- Gold accent:      #c9a060  (--color-gold)
+- Gold light:       #e8c98a  (--color-gold-light)
+- Ink body text:    #1F1A14  (--color-ink)
+- Sage secondary:   #7A8B6E  (--color-sage)
+
+Contrast rule: gold is for fills, rules and large accents
+only. Small text is navy or navy-mid. Never gold text on cream.
 
 ## Typography — Do Not Change
 - Playfair Display — headings (font-serif)
@@ -76,9 +82,12 @@ into two zones.
 | 10 | Cedar Creek Winery |
 
 ## The Mill Five
-A hidden collection flagged in shops.json (`"hygge": true`).
-Not yet wired into the UI. Do not modify hygge flags
-in shops.json without confirming with John first.
+A hidden collection, shown on the homepage as "The Mill Five".
+Flagged in shops.json with the inherited field name
+`"hygge": true` (field name kept on purpose, no schema change).
+Do not modify these flags without confirming with John first.
+Note: only 4 stops are currently flagged (Wiesler's, Rivoli,
+Cedarburg Coffee Roastery, Fiddleheads). The fifth is John's call.
 
 ## File Structure
 src/
@@ -110,7 +119,7 @@ src/
    fix: for corrections
    refactor: for restructuring
 
-## Current Build Status (May 15, 2026)
+## Current Build Status (December 10, 2026)
 - ✅ Homepage with zone labels and hero copy
 - ✅ Passport page
 - ✅ Stop pages (individual)
@@ -131,3 +140,38 @@ Photos location: public/images/shops/
 Naming convention: {shop-id}-exterior.jpg,
 {shop-id}-interior.jpg, {shop-id}-interior-2.jpg
 All shop photos still needed.
+
+## Lab Notes
+
+### December 10, 2026 — Haywood cleanup
+Removed residue from the wavl-guide (Haywood Hoppers) fork.
+- Visible copy: eyebrow now "Cedarburg, WI"; header divider is a
+  plain ✦ (coffee cups removed); "The Hygge Five" is now
+  "The Mill Five"; footer, hashtags, share text, passport
+  completion message and map back-link now say Cedarburg.
+- Zones: shops.json was already right (1–5 south, 6–10 north).
+  The homepage had the two filters swapped; fixed. Passport now
+  lists South of the Bridge first, then the Mill End.
+- The old I-240 divider/callout is now "Covered Bridge"; the stop
+  page callout now fires on 5 → 6 (it used to check north → south
+  and never fired).
+- Palette: brown/rust replaced with Naples tokens (navy, navy-mid,
+  gold, gold-light, cream). Shop sello colors in JSON untouched.
+- localStorage key renamed to `cedarburg-hopper-stamps`; stamps
+  saved under the old key are migrated on first read.
+- package.json name is now "cedarburg-hopper".
+
+Open decisions for John:
+1. Covered-bridge divider: final design and wording (currently
+   a plain "Covered Bridge" text rule on passport and stop pages).
+2. Hidden collection (Mill Five): approve blurb "Five stops that
+   carry the mill-town story." and pick the fifth flagged stop.
+3. Anchor copy: stamp.welcomeLine/subLine exist for Wiesler's,
+   Rivoli and Cedar Creek Winery; remaining stops pending John's
+   approved JSON.
+4. Placeholder copy pending approval: footer "Made with love by
+   locals who know the town." and the passport completion message.
+5. Map page still projects stops on an east↔west line with
+   Asheville street labels (I-240, Patton Ave, Riverview Dr) at
+   Asheville longitudes, so those labels render off-chart.
+   Needs a south↔north rework.
