@@ -46,23 +46,23 @@ export default function Home() {
 
         {/* CTA */}
         <Link
-          href="/passport"
+          href="/map"
           className="block w-full mt-8 py-4 bg-navy-mid text-cream text-center
                      font-mono text-sm tracking-widest uppercase rounded-sm
                      shadow-[3px_3px_0_#0d1f3c] hover:translate-x-[-1px]
                      hover:translate-y-[-1px] hover:shadow-[4px_4px_0_#0d1f3c]
                      transition-all"
         >
-          Start Your Passport
+          Explore the Map
         </Link>
 
         <Link
-          href="/map"
+          href="/passport"
           className="block w-full mt-3 py-4 border border-navy-mid text-navy-mid
                      text-center font-mono text-sm tracking-widest uppercase rounded-sm
                      hover:bg-navy-mid hover:text-cream transition-all"
         >
-          Explore the Map
+          Start Your Passport
         </Link>
       </div>
 
