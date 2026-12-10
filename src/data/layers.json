@@ -52,14 +52,5 @@
     "icon": "🍷",
     "passportLayer": false,
     "description": "Wineries and wine bars"
-  },
-  {
-    "id": "outdoors",
-    "label": "Outdoors",
-    "color": "#3F5E3A",
-    "bg": "#E8F5E8",
-    "icon": "🌿",
-    "passportLayer": false,
-    "description": "Parks, trails, the covered bridge, Cedar Creek"
   }
 ]
